@@ -4,7 +4,7 @@ import numpy as np
 from scipy import integrate
 
 
-# 1. Definizione i potenziali
+#Definiziamo i potenziali
 def pot_anarmonico_6(x, k=1.0):
   return k * (x**6)
 
@@ -28,7 +28,7 @@ def calcola_periodo(x0_val, pot_func, m=1.0, N_punti=1000):
   if x0_val <= epsilon:
     return 0.0
 
-  # Integriamo da epsilon fino a (x0_val - epsilon) per evitare le singolarità agli estremi
+  
   x_integ = np.linspace(epsilon, x0_val - epsilon, N_punti)
 
   V_0 = pot_func(x0_val)
@@ -47,7 +47,7 @@ def calcola_periodo(x0_val, pot_func, m=1.0, N_punti=1000):
 
 
 def main():
-  # 5. Configurazione di argparse per scegliere il potenziale
+  #Usiamo Argparse per scegliere il potenziale da implementare
   parser = argparse.ArgumentParser(
       description=( "Calcolo del periodo di un oscillatore con diversi potenziali." ))
   parser.add_argument("-p","--potenziale",type=str,default="6",choices=["2", "4", "6", "custom"],help=("Scegli il tipo di potenziale: '2' (armonico x^2), '4' (x^4), '6' (x^6), 'custom' (|x|^1.5)"))
